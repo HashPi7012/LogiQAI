@@ -35,8 +35,9 @@ export default function App() {
         <WhatHappensNext />
         <FinalCTA onCTA={() => setModalOpen(true)} />
         <Footer />
-        <ContactModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
       </div>
+
+      <ContactModal isOpen={modalOpen} onClose={() => setModalOpen(false)} />
     </main>
   );
 }

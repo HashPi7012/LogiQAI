@@ -1,5 +1,5 @@
 import { X, ArrowRight, Loader2, CheckCircle2 } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 interface ContactModalProps {
@@ -29,27 +29,38 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
     }, 300);
   };
 
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') handleClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen]);
+
   return (
     <AnimatePresence>
       {isOpen && (
-        <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-[2000] flex items-center justify-center p-4 overflow-y-auto overscroll-contain">
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={handleClose}
-            className="absolute inset-0 bg-black/60 backdrop-blur-sm"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm"
           />
           
           <motion.div
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="w-full max-w-lg glass-card relative z-10 overflow-hidden"
+            className="w-full max-w-lg max-h-[90dvh] overflow-y-auto glass-card relative z-10 my-auto"
           >
             <button
+              type="button"
+              aria-label="Close modal"
               onClick={handleClose}
-              className="absolute top-6 right-6 w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-all z-20"
+              className="sticky top-4 float-right mr-4 mt-4 sm:absolute sm:top-6 sm:right-6 sm:m-0 w-10 h-10 rounded-full flex items-center justify-center bg-white/5 border border-white/10 text-[var(--text-muted)] hover:text-white hover:bg-white/10 transition-all z-20 cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
