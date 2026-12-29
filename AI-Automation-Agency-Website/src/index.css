@@ -1,0 +1,278 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ========================================
+   LOGIQAI Design System
+   Reference: /revamps/DESIGN_TOKENS.md
+   ======================================== */
+
+:root {
+  /* Backgrounds */
+  --bg-obsidian: #050505;
+  --bg-surface: #0a0a0a;
+  --bg-elevated: #111111;
+  --bg-overlay: rgba(0, 0, 0, 0.60);
+
+  /* Primary (Electric Indigo) */
+  --primary-500: #6366f1;
+  --primary-400: #818cf8;
+  --primary-300: #a5b4fc;
+  --primary-glow: rgba(99, 102, 241, 0.15);
+  --primary-glow-intense: rgba(99, 102, 241, 0.35);
+
+  /* Accent (Cyan / Teal) */
+  --accent-500: #22d3ee;
+  --accent-400: #67e8f9;
+  --accent-glow: rgba(34, 211, 238, 0.15);
+
+  /* Text */
+  --text-primary: #ffffff;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --text-faint: #52525b;
+
+  /* Status */
+  --success: #34d399;
+  --warning: #fbbf24;
+  --error: #f87171;
+
+  /* Glass Surfaces */
+  --glass-bg: rgba(15, 15, 15, 0.70);
+  --glass-bg-hover: rgba(20, 20, 20, 0.85);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-border-active: rgba(99, 102, 241, 0.30);
+
+  /* Shadows & Glows */
+  --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.8);
+  --shadow-card-hover: 0 12px 48px rgba(0, 0, 0, 0.9);
+  --glow-primary: 0 0 20px var(--primary-glow);
+  --glow-primary-hover: 0 0 40px var(--primary-glow-intense);
+  --glow-accent: 0 0 20px var(--accent-glow);
+
+  /* Typography */
+  --font-heading: 'Outfit', sans-serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  /* Durations */
+  --duration-fast: 150ms;
+  --duration-normal: 300ms;
+  --duration-slow: 500ms;
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Z-Index */
+  --z-background: 0;
+  --z-content: 10;
+  --z-noise: 100;
+  --z-navbar: 1000;
+  --z-modal: 2000;
+
+  /* Legacy compatibility aliases */
+  --background: var(--bg-obsidian);
+  --surface: var(--bg-surface);
+  --surface-secondary: var(--bg-elevated);
+  --primary: var(--primary-500);
+}
+
+@layer base {
+  body {
+    @apply antialiased;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    @apply tracking-tight;
+  }
+
+  /* Smooth scrolling */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background: rgba(99, 102, 241, 0.3);
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    transition: all var(--duration-normal) ease;
+  }
+
+  .glass-card:hover {
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, var(--accent-500) 100%);
+    position: relative;
+  }
+
+  /* One-time light sheen sweeping across gradient text on load.
+     Fast start, exponential ease-out so the motion decays to zero
+     and settles on the resting gradient. Single iteration, no repeat. */
+  .headline-sheen {
+    background-image: linear-gradient(135deg, #ffffff 0%, #a5b4fc 50%, var(--accent-500) 100%);
+    background-size: 250% auto;
+    animation: headline-sheen-sweep 2.4s cubic-bezier(0.16, 1, 0.3, 1) 0.4s 1 both;
+  }
+
+  @keyframes headline-sheen-sweep {
+    from {
+      background-position: 180% center;
+    }
+    to {
+      background-position: 0% center;
+    }
+  }
+
+  .text-gradient-subtle {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to right, #ffffff, #ffffff, #a1a1aa);
+  }
+
+  .primary-button {
+    @apply px-6 py-3 font-medium transition-all;
+    border-radius: var(--radius-md);
+    background-color: var(--primary-500);
+    color: white;
+    box-shadow: var(--glow-primary);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .primary-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.1),
+      transparent
+    );
+    transition: left 0.5s ease;
+  }
+
+  .primary-button:hover {
+    transform: scale(1.02);
+    box-shadow: var(--glow-primary-hover);
+  }
+
+  .primary-button:hover::before {
+    left: 100%;
+  }
+
+  .primary-button:active {
+    transform: scale(0.98);
+  }
+
+  /* Section label (overline text like "THE ROADMAP") */
+  .section-label {
+    @apply font-semibold uppercase text-sm mb-4;
+    letter-spacing: 0.1em;
+    color: var(--primary-500);
+  }
+
+  .section-label--accent {
+    color: var(--accent-500);
+  }
+
+  /* Section heading */
+  .section-heading {
+    @apply font-bold tracking-tight;
+    font-size: clamp(32px, 5vw, 56px);
+    color: var(--text-primary);
+    line-height: 1.1;
+  }
+}
+
+@layer utilities {
+  .noise-bg {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+    pointer-events: none;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-obsidian);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--text-faint);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Custom range slider styling */
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #27272a;
+  border-radius: var(--radius-full);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  background: var(--primary-500);
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 0 10px var(--primary-glow-intense);
+  transition: transform var(--duration-fast) ease, box-shadow var(--duration-fast) ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 20px var(--primary-glow-intense);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: var(--primary-500);
+  border-radius: 50%;
+  cursor: pointer;
+  border: none;
+  box-shadow: 0 0 10px var(--primary-glow-intense);
+}
